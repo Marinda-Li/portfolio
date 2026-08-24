@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>空间设计 — 李汝楷</title>
+<script>
+(function(){try{
+var l=localStorage.getItem("pf.lang")||"zh";
+var p=JSON.parse(localStorage.getItem("pf.progress")||"{}");
+var d=document.documentElement;
+d.dataset.lang=l;d.lang=l==="zh"?"zh-CN":"en";
+["about","experience","coding","spatial"].forEach(function(s){
+d.dataset["pf"+s[0].toUpperCase()+s.slice(1)]=p[s]?"1":"0";});
+}catch(e){document.documentElement.dataset.lang="zh";}})();
+</script>
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/layout.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+<script defer src="assets/js/content.js"></script>
+<script defer src="assets/js/i18n.js"></script>
+<script defer src="assets/js/progress.js"></script>
+<script defer src="assets/js/ui.js"></script>
+<script defer src="assets/js/main.js"></script>
+</head>
+<body data-page="spatial">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="pbar" role="progressbar" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" data-i18n-attr="aria-label:progress.label">
+  <i data-seg="about"></i><i data-seg="experience"></i><i data-seg="coding"></i><i data-seg="spatial"></i>
+</div>
+<div class="pf-banner" aria-live="polite"><span data-i18n="progress.done"></span></div>
+
+<header class="topnav">
+  <a class="brand" href="index.html"><span data-i18n="brand"></span></a>
+  <a class="home-back" href="index.html" data-transition><span class="hb-arr" aria-hidden="true">←</span><span data-i18n="nav.backhome"></span></a>
+  <nav aria-label="Sections">
+    <a href="about.html" data-seg="about" data-i18n="nav.about" data-transition></a>
+    <a href="experience.html" data-seg="experience" data-i18n="nav.experience" data-transition></a>
+    <a href="coding.html" data-seg="coding" data-i18n="nav.coding" data-transition></a>
+    <a href="spatial.html" data-seg="spatial" data-i18n="nav.spatial" data-transition aria-current="page"></a>
+  </nav>
+  <div class="lang-switch" role="group" aria-label="Language">
+    <button type="button" data-set-lang="zh">中</button>
+    <button type="button" data-set-lang="en">EN</button>
+  </div>
+</header>
+
+<main id="main" class="reader-shell">
+  <div class="reader-head">
+    <div>
+      <p class="h-eyebrow">04 — Spatial</p>
+      <h1 class="h-display" data-i18n="spatial.title"></h1>
+      <p class="text-dim reader-sub" data-i18n="spatial.sub"></p>
+    </div>
+    <p class="text-dim" style="font-size:.8rem" data-i18n="spatial.hint"></p>
+  </div>
+
+  <!-- 翻阅器：placeholder / pdf 双模，配置见 assets/js/content.js 底部 -->
+  <div class="reader" role="region" data-i18n-attr="aria-label:spatial.reader.label">
+    <div class="viewport">
+      <div class="track"></div>
+    </div>
+    <button type="button" class="rbtn-side left" data-r="-1" aria-label="Previous page">←</button>
+    <button type="button" class="rbtn-side right" data-r="1" aria-label="Next page">→</button>
+    <button type="button" class="fs-side" aria-label="Fullscreen" data-i18n-attr="title:spatial.fullscreen">⛶</button>
+    <div class="reader-bar">
+      <span class="page-ind" aria-live="polite"></span>
+      <div class="mini-progress" aria-hidden="true"></div>
+    </div>
+  </div>
+  <p class="reader-rotate-tip" data-i18n="spatial.rotate"></p>
+
+  <!-- 作品索引：竖向轴线，点击跳转翻阅器对应作品页 -->
+  <section class="works-axis" aria-label="Works index">
+    <p class="h-eyebrow">Index</p>
+    <h2 class="axis-title"><span data-i18n="spatial.works"></span><span class="axis-hint text-dim" data-i18n="spatial.works.hint"></span></h2>
+    <ol class="axis" id="works-axis"></ol>
+  </section>
+</main>
+
+<footer>
+  <div class="footer">
+    <div class="foot-brand">
+      <h2 data-i18n="footer.about"></h2>
+      <p data-i18n="footer.about.text"></p>
+    </div>
+    <div>
+      <h2 data-i18n="footer.nav"></h2>
+      <ul>
+        <li><a href="about.html" data-i18n="nav.about" data-transition></a></li>
+        <li><a href="experience.html" data-i18n="nav.experience" data-transition></a></li>
+        <li><a href="coding.html" data-i18n="nav.coding" data-transition></a></li>
+        <li><a href="spatial.html" data-i18n="nav.spatial" data-transition></a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 data-i18n="footer.contact"></h2>
+      <ul>
+        <li><a href="mailto:lirukai125@163.com">lirukai125@163.com</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 data-i18n="footer.social"></h2>
+      <ul id="foot-social"></ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© <span class="year">2026</span> <span data-i18n="brand"></span> · <span data-i18n="footer.rights"></span></span>
+    <span data-i18n="footer.made"></span>
+  </div>
+</footer>
+<div id="read-sentinel" aria-hidden="true"></div>
+</body>
+</html>

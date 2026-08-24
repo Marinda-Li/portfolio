@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>李汝楷 — 空间 × 代码</title>
+<meta name="description" content="李汝楷的个人主页：个人简介、实习经历、Coding 作品与空间设计作品集。">
+<script>
+/* boot：同步读 localStorage，首帧即正确（语言 + 进度段着色），零闪烁 */
+(function(){try{
+var l=localStorage.getItem("pf.lang")||"zh";
+var p=JSON.parse(localStorage.getItem("pf.progress")||"{}");
+var d=document.documentElement;
+d.dataset.lang=l;d.lang=l==="zh"?"zh-CN":"en";
+["about","experience","coding","spatial"].forEach(function(s){
+d.dataset["pf"+s[0].toUpperCase()+s.slice(1)]=p[s]?"1":"0";});
+}catch(e){document.documentElement.dataset.lang="zh";}})();
+</script>
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/layout.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+<script defer src="assets/js/content.js"></script>
+<script defer src="assets/js/i18n.js"></script>
+<script defer src="assets/js/progress.js"></script>
+<script defer src="assets/js/ui.js"></script>
+<script defer src="assets/js/main.js"></script>
+</head>
+<body data-page="home">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="pbar" role="progressbar" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" data-i18n-attr="aria-label:progress.label">
+  <i data-seg="about"></i><i data-seg="experience"></i><i data-seg="coding"></i><i data-seg="spatial"></i>
+</div>
+<div class="pf-banner" aria-live="polite"><span data-i18n="progress.done"></span></div>
+
+<header class="topnav">
+  <a class="brand" href="index.html"><span data-i18n="brand"></span></a>
+  <a class="home-back" href="index.html" data-transition><span class="hb-arr" aria-hidden="true">←</span><span data-i18n="nav.backhome"></span></a>
+  <nav aria-label="Sections">
+    <a href="about.html" data-seg="about" data-i18n="nav.about" data-transition></a>
+    <a href="experience.html" data-seg="experience" data-i18n="nav.experience" data-transition></a>
+    <a href="coding.html" data-seg="coding" data-i18n="nav.coding" data-transition></a>
+    <a href="spatial.html" data-seg="spatial" data-i18n="nav.spatial" data-transition></a>
+  </nav>
+  <div class="lang-switch" role="group" aria-label="Language">
+    <button type="button" data-set-lang="zh">中</button>
+    <button type="button" data-set-lang="en">EN</button>
+  </div>
+</header>
+
+<main id="main">
+  <!-- hero -->
+  <section class="home-hero">
+    <div>
+      <p class="h-eyebrow" data-i18n="home.hero.eyebrow"></p>
+      <h1 class="h-display" data-i18n="home.hero.title"></h1>
+      <p class="lede" data-i18n="home.hero.lede"></p>
+    </div>
+    <a class="btn" href="about.html" data-transition><span data-i18n="home.hero.btn"></span><span class="arr">→</span></a>
+  </section>
+
+  <!-- 四栏分屏 -->
+  <section class="split" aria-label="Sections">
+    <a class="col" href="about.html" data-seg="about" data-tint="#95B1EE" data-transition>
+      <span class="done-tag" data-i18n="home.col.done"></span>
+      <div class="visual"><div class="tint" style="background:#95B1EE"></div></div>
+      <span class="spark" aria-hidden="true">✳</span>
+      <p class="note" data-i18n="home.col.note.about"></p>
+      <span class="col-label">
+        <span class="no">01</span>
+        <span class="name" data-i18n="nav.about"></span>
+        <span class="sub" data-i18n="home.col.about.sub"></span>
+      </span>
+    </a>
+    <a class="col" href="experience.html" data-seg="experience" data-tint="#364C84" data-transition>
+      <span class="done-tag" data-i18n="home.col.done"></span>
+      <div class="visual"><div class="tint" style="background:#364C84"></div></div>
+      <span class="spark" aria-hidden="true">✳</span>
+      <p class="note" data-i18n="home.col.note.experience"></p>
+      <span class="col-label">
+        <span class="no">02</span>
+        <span class="name" data-i18n="nav.experience"></span>
+        <span class="sub" data-i18n="home.col.experience.sub"></span>
+      </span>
+    </a>
+    <a class="col" href="coding.html" data-seg="coding" data-tint="#111111" data-transition>
+      <span class="done-tag" data-i18n="home.col.done"></span>
+      <div class="visual"><img src="assets/img/home-still.png" alt="" loading="lazy"><div class="tint" style="background:rgba(17,17,17,.25)"></div></div>
+      <span class="spark" aria-hidden="true">✳</span>
+      <p class="note" data-i18n="home.col.note.coding"></p>
+      <span class="col-label">
+        <span class="no">03</span>
+        <span class="name" data-i18n="nav.coding"></span>
+        <span class="sub" data-i18n="home.col.coding.sub"></span>
+      </span>
+    </a>
+    <a class="col lit" href="spatial.html" data-seg="spatial" data-tint="#364C84" data-transition>
+      <span class="done-tag" data-i18n="home.col.done"></span>
+      <div class="visual"><img src="assets/img/home-hero.png" alt="" loading="lazy"><div class="tint" style="background:rgba(54,76,132,.18)"></div></div>
+      <span class="spark" aria-hidden="true">✳</span>
+      <p class="note" data-i18n="home.col.note.spatial"></p>
+      <span class="col-label">
+        <span class="no">04</span>
+        <span class="name" data-i18n="nav.spatial"></span>
+        <span class="sub" data-i18n="home.col.spatial.sub"></span>
+      </span>
+    </a>
+  </section>
+
+  <!-- 推送区：扇形卡片堆 -->
+  <section class="feed">
+    <div class="feed-still" aria-hidden="true"><img src="assets/img/home-still.png" alt="" loading="lazy"></div>
+    <p class="h-eyebrow" style="text-align:center">Feed</p>
+    <h2 class="h-display feed-title" data-i18n="feed.title"></h2>
+    <div class="deck">
+      <span class="bubble b1" data-i18n="feed.bubble1"></span>
+      <span class="bubble b2" data-i18n="feed.bubble2"></span>
+    </div>
+    <p class="feed-sub" data-i18n="feed.sub1"></p>
+    <p class="feed-sub" data-i18n="feed.sub2"></p>
+    <div class="feed-cta" style="margin-top: var(--space-6)">
+      <a class="btn btn-solid" href="spatial.html" data-transition><span data-i18n="feed.btn.primary"></span></a>
+      <a class="btn" href="coding.html" data-transition><span data-i18n="feed.btn.ghost"></span></a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer">
+    <div class="foot-brand">
+      <h2 data-i18n="footer.about"></h2>
+      <p data-i18n="footer.about.text"></p>
+    </div>
+    <div>
+      <h2 data-i18n="footer.nav"></h2>
+      <ul>
+        <li><a href="about.html" data-i18n="nav.about" data-transition></a></li>
+        <li><a href="experience.html" data-i18n="nav.experience" data-transition></a></li>
+        <li><a href="coding.html" data-i18n="nav.coding" data-transition></a></li>
+        <li><a href="spatial.html" data-i18n="nav.spatial" data-transition></a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 data-i18n="footer.contact"></h2>
+      <ul>
+        <li><a href="mailto:lirukai125@163.com">lirukai125@163.com</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 data-i18n="footer.social"></h2>
+      <ul id="foot-social"></ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© <span class="year" title="">2026</span> <span data-i18n="brand"></span> · <span data-i18n="footer.rights"></span></span>
+    <span data-i18n="footer.made"></span>
+  </div>
+</footer>
+<div id="read-sentinel" aria-hidden="true"></div>
+</body>
+</html>

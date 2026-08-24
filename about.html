@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>个人简介 — 李汝楷</title>
+<script>
+(function(){try{
+var l=localStorage.getItem("pf.lang")||"zh";
+var p=JSON.parse(localStorage.getItem("pf.progress")||"{}");
+var d=document.documentElement;
+d.dataset.lang=l;d.lang=l==="zh"?"zh-CN":"en";
+["about","experience","coding","spatial"].forEach(function(s){
+d.dataset["pf"+s[0].toUpperCase()+s.slice(1)]=p[s]?"1":"0";});
+}catch(e){document.documentElement.dataset.lang="zh";}})();
+</script>
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/layout.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+<script defer src="assets/js/content.js"></script>
+<script defer src="assets/js/i18n.js"></script>
+<script defer src="assets/js/progress.js"></script>
+<script defer src="assets/js/ui.js"></script>
+<script defer src="assets/js/main.js"></script>
+</head>
+<body data-page="about">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="pbar" role="progressbar" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" data-i18n-attr="aria-label:progress.label">
+  <i data-seg="about"></i><i data-seg="experience"></i><i data-seg="coding"></i><i data-seg="spatial"></i>
+</div>
+<div class="pf-banner" aria-live="polite"><span data-i18n="progress.done"></span></div>
+
+<header class="topnav">
+  <a class="brand" href="index.html"><span data-i18n="brand"></span></a>
+  <a class="home-back" href="index.html" data-transition><span class="hb-arr" aria-hidden="true">←</span><span data-i18n="nav.backhome"></span></a>
+  <nav aria-label="Sections">
+    <a href="about.html" data-seg="about" data-i18n="nav.about" data-transition aria-current="page"></a>
+    <a href="experience.html" data-seg="experience" data-i18n="nav.experience" data-transition></a>
+    <a href="coding.html" data-seg="coding" data-i18n="nav.coding" data-transition></a>
+    <a href="spatial.html" data-seg="spatial" data-i18n="nav.spatial" data-transition></a>
+  </nav>
+  <div class="lang-switch" role="group" aria-label="Language">
+    <button type="button" data-set-lang="zh">中</button>
+    <button type="button" data-set-lang="en">EN</button>
+  </div>
+</header>
+
+<main id="main" class="page-wrap">
+  <p class="h-eyebrow">01 — About</p>
+  <h1 class="h-display" data-i18n="about.title" style="margin-bottom: var(--space-8)"></h1>
+
+  <div class="about-grid">
+    <div class="about-photo reveal">
+      <!-- 替换头像：把图片命名为 avatar.jpg 放进 assets/img/ 即可 -->
+      <img src="assets/img/avatar.jpg" alt="" data-i18n-attr="alt:about.photo.alt"
+           onerror="this.remove()">
+      <div class="ph-fallback" aria-hidden="true"><span>LRK</span></div>
+    </div>
+    <div class="prose reveal">
+      <p class="about-name" data-i18n="about.name"></p>
+      <p class="about-slogan" data-i18n="about.intro"></p>
+
+      <div class="sec-head" style="margin-top: var(--space-8)"><h2 data-i18n="about.details.title"></h2><span class="idx">01</span></div>
+      <dl class="kv" id="about-kv"></dl>
+
+      <div class="sec-head" style="margin-top: var(--space-8)"><h2 data-i18n="about.edu.title"></h2><span class="idx">02</span></div>
+      <ul class="timeline edu-list" id="about-edu" style="margin-top: 0"></ul>
+
+      <div class="sec-head" style="margin-top: var(--space-8)"><h2 data-i18n="about.skills.title"></h2><span class="idx">03</span></div>
+      <div class="skill-blocks" id="about-skill-blocks"></div>
+      <div class="skill-row one-line" id="about-skills"></div>
+
+      <div class="sec-head" style="margin-top: var(--space-8)"><h2 data-i18n="about.awards.title"></h2><span class="idx">04</span></div>
+      <div id="about-awards"></div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="footer">
+    <div class="foot-brand">
+      <h2 data-i18n="footer.about"></h2>
+      <p data-i18n="footer.about.text"></p>
+    </div>
+    <div>
+      <h2 data-i18n="footer.nav"></h2>
+      <ul>
+        <li><a href="about.html" data-i18n="nav.about" data-transition></a></li>
+        <li><a href="experience.html" data-i18n="nav.experience" data-transition></a></li>
+        <li><a href="coding.html" data-i18n="nav.coding" data-transition></a></li>
+        <li><a href="spatial.html" data-i18n="nav.spatial" data-transition></a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 data-i18n="footer.contact"></h2>
+      <ul>
+        <li><a href="mailto:lirukai125@163.com">lirukai125@163.com</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 data-i18n="footer.social"></h2>
+      <ul id="foot-social"></ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© <span class="year">2026</span> <span data-i18n="brand"></span> · <span data-i18n="footer.rights"></span></span>
+    <span data-i18n="footer.made"></span>
+  </div>
+</footer>
+<div id="read-sentinel" aria-hidden="true"></div>
+</body>
+</html>
