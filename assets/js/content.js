@@ -54,6 +54,7 @@ PF.i18n = {
     "about.awards.title": "证书荣誉",
     "about.details.title": "档案",
     "about.edu.title": "教育",
+    "about.edu.extra.title": "校内经历",
     "about.photo.alt": "李汝楷个人照片",
 
     "exp.title": "实习经历",
@@ -141,6 +142,7 @@ PF.i18n = {
     "about.awards.title": "Honors",
     "about.details.title": "Profile",
     "about.edu.title": "Education",
+    "about.edu.extra.title": "Campus",
     "about.photo.alt": "Portrait of Rukai Li",
 
     "exp.title": "Experience",
@@ -240,7 +242,18 @@ PF.data = {
       { date: "2024.9–2027.6", zh: "华南理工大学（985）（国家奖学金）硕士", en: "SCUT (985) · M.Arch (National Scholarship)",
         sub: { zh: "研究方向：建筑学 · AI 与计算性设计——基于 AI-agent 代理人流模拟分析与空间优化；生成式设计；城市实体-交互可视化平台", en: "Research: architecture × AI & computational design — AI-agent crowd-flow simulation & spatial optimization; generative design; urban physical-digital interactive visualization platform" } },
       { date: "2019.9–2024.6", zh: "西南交通大学（211）（top 5%，获保研资格）本科", en: "SWJTU (211) · B.Arch (top 5%, recommended for postgraduate)",
-        sub: { zh: "英语能力：CET-4 600 分；CET-6 537 分；辩论队队长", en: "English: CET-4 600, CET-6 537; debate team captain" } }
+        sub: { zh: "英语能力：CET-4 600 分；CET-6 537 分", en: "English: CET-4 600, CET-6 537" } }
+    ],
+    /* 校内经历：辩论队 */
+    eduExtra: [
+      {
+        role: { zh: "辩论队 · 队长", en: "Debate team · Captain" },
+        items: [
+          { zh: "组织校级/院级辩论赛，制定赛制，邀请校内/校外评委以及参赛选手，赛题筛选，场地租赁。", en: "Organized school- and college-level debate tournaments: designed formats, invited internal/external judges and contestants, curated debate topics, and arranged venues." },
+          { zh: "活动宣发，物料/宣传制作，有效获得参赛选手；对接校外赞助，支持到地宣传和赞助洽谈。", en: "Led event promotion and marketing collateral to recruit contestants; handled off-campus sponsorship outreach and on-the-ground brand support." },
+          { zh: "积极参与辩论赛，获得最佳辩手等称号。", en: "Actively competed in debate tournaments and earned honors including Best Debater." }
+        ]
+      }
     ],
     /* 技能：分板块说明 + 一行重点工具词云 */
     skillBlocks: [
@@ -248,19 +261,20 @@ PF.data = {
       { zh: { t: "其他技能", d: "设计能力：建模 — SketchUp / Rhino / 参数化 GH / Blender；渲染 — Unreal Engine / D5 / Lumion / Vray 等；平面 — Photoshop / ID / AI 等；熟悉多种数据分析工具。" }, en: { t: "Other skills", d: "Design — modeling: SketchUp / Rhino / Grasshopper / Blender; rendering: Unreal Engine / D5 / Lumion / Vray; graphic: Photoshop / InDesign / Illustrator; plus various data-analysis tools." } }
     ],
     skills: ["Cursor", "Claude Code", "COZE", "SketchUp", "Rhino", "D5"],
-    /* 证书荣誉：两个分板块 */
+    /* 证书荣誉：两个分板块；按奖项等级排序，国际得奖置顶并高亮 */
     awardGroups: [
       { group: { zh: "大赛经历", en: "Competitions" }, items: [
-        { zh: "IDA 美国设计大奖赛 · 国际银奖", en: "IDA Design Awards · International Silver" },
-        { zh: "发展中国家建筑设计大赛 · 国际银奖", en: "Developing Countries Architectural Design Competition · International Silver" },
-        { zh: "全国大学生数字艺术设计大赛（A 类）· 全国二等奖", en: "National digital art & design competition (A) · National 2nd Prize" },
+        { hi: "intl", zh: "IDA 美国设计大奖赛 · 国际银奖", en: "IDA Design Awards · International Silver" },
+        { hi: "intl", zh: "发展中国家建筑设计大赛 · 国际银奖", en: "Developing Countries Architectural Design Competition · International Silver" },
+        { zh: "全国大学生 BIM 毕业设计大赛 · 全国一等奖", en: "National BIM Graduation Design Competition · National 1st Prize" },
         { zh: "米兰设计周高校设计展（A 类）· 全国一等奖", en: "Milan Design Week collegiate exhibition (A) · National 1st Prize" },
         { zh: "全国大学生工业化建筑与智慧建造竞赛 · 全国一等奖", en: "National industrialized architecture & intelligent construction competition · National 1st Prize" },
-        { zh: "全国大学生英语大赛（A 类）· 省二等奖", en: "National English competition (A) · Provincial 2nd Prize" },
-        { zh: "全国大学生市场调查与分析大赛 · 省一等奖", en: "National market research & analysis competition · Provincial 1st Prize" }
+        { zh: "全国大学生数字艺术设计大赛（A 类）· 全国二等奖", en: "National digital art & design competition (A) · National 2nd Prize" },
+        { zh: "全国大学生市场调查与分析大赛 · 省一等奖", en: "National market research & analysis competition · Provincial 1st Prize" },
+        { zh: "全国大学生英语大赛（A 类）· 省二等奖", en: "National English competition (A) · Provincial 2nd Prize" }
       ] },
       { group: { zh: "奖励与荣誉", en: "Honors" }, items: [
-        { zh: "国家奖学金", en: "National Scholarship" },
+        { hi: "sch", zh: "国家奖学金", en: "National Scholarship" },
         { zh: "三好学生", en: "Merit Student" },
         { zh: "三好学生标兵", en: "Outstanding Merit Student" },
         { zh: "优秀共青团员", en: "Excellent League Member" }
@@ -418,15 +432,15 @@ PF.data = {
         cat: "product", badge: { zh: "独立开发", en: "Solo build" }, year: "2026.8",
         stack: ["语音随记", "Web 原型", "交互设计"],
         img: "assets/img/works/coding-aha.jpg", url: "https://marinda-li.github.io/aha-prototype/",
-        zh: { t: "Aha · 语音随记 App 原型", d: "以「一声就记下」为理念的语音随记 App——你的「遗忘对抗器」：灵感以便利贴卡片落入灵感流，可倒出分享；「去年今天」重逢卡、周回顾与双视图灵感录，让记录真正被再次看见。" },
-        en: { t: "Aha · voice memo app prototype", d: "A voice-memo app built on \"just say it\" — your anti-forgetting companion: ideas land as sticky cards in the idea stream, ready to export and share; \"on this day\" reunion cards, weekly review and dual-view library make sure notes are truly seen again." }
+        zh: { t: "Aha · 语音随记 App", s: "Aha｜一声就记下，捕捉转瞬即逝的创作火花", d: "一款创作者专属语音随记工具。不做长期存档的笔记库，只为快速抓取随时迸发的灵感。语音一键录入，想法化作便利贴卡片汇入灵感流，支持单条灵感卡片分享；标签与时间双视图，轻松回看你的思绪碎片。告别传统笔记的整理负担，灵光一闪，开口即留存。" },
+        en: { t: "Aha · Voice Memo App", s: "Aha | Jot it down in one take — capture fleeting creative sparks", d: "A voice-memo app made for creators. Not a long-term archive, but a way to catch ideas the moment they strike. One-tap voice recording turns thoughts into sticky-note cards flowing into your inspiration stream, with single-card sharing; tag and timeline views make it easy to revisit fragments of your mind. No more organizing burden of traditional notes — inspiration flashes, you speak, it's saved." }
       },
       {
         cat: "tool", badge: { zh: "独立开发", en: "Solo build" }, year: "2026.6",
         stack: ["Next.js", "OCR", "ECharts"],
         img: "assets/img/works/coding-ocr.jpg", url: "https://questionnaire-ocr-tool.vercel.app/",
-        zh: { t: "课间活动问卷 OCR 录入工具", d: "面向小学课间活动调研的一站式数字化工具：手机拍摄纸质问卷 → OCR 识别填入 → 复核一键入库；学校→班级层级管理、自动编号、拖拽合并，一键导出 Excel，内置 ECharts 透视看板。云端存储，打开网页即用。" },
-        en: { t: "Recess-activity questionnaire OCR tool", d: "An all-in-one tool for primary-school activity surveys: snap paper questionnaires → OCR auto-fills → one-click archiving after review; school→class hierarchy, auto numbering, drag-to-merge, one-click Excel export and an ECharts pivot dashboard. Cloud-hosted — just open the webpage." }
+        zh: { t: "问卷 OCR 数字化工具", d: "面向纸质问卷/现场调研的一站式数字化工具。支持调查者，问卷填写者用手机拍下纸质问卷，系统自动识别题目并填入，支持自动复核和入库；支持答案数据自动整理，以及自主勾选多维数据导出，与数据分析和可视化数据面板，实现线下纸质问卷数字化管理的链路。" },
+        en: { t: "Questionnaire OCR Digitization Tool", d: "An all-in-one digitization tool for paper questionnaires and field research. Surveyors and respondents snap a photo of the paper form with a phone; the system auto-recognizes questions and fills in answers, with auto-review and one-click archiving. Answer data is organized automatically, with self-selected multi-dimensional export plus a data-analysis and visualization dashboard — closing the loop of offline paper-questionnaire digital management." }
       },
       {
         cat: "agent", a: "#364C84", b: "#95B1EE", badge: { zh: "核心成员", en: "Core member" }, year: "2025.12–2026.1", stack: ["AI Agent", "Prompt", "文档处理"],

@@ -280,13 +280,26 @@ html[data-lang="en"] .about-pt .pt-label::after { content: ": "; }
 /* 档案：第二行小字 */
 dl.kv dd .kv-sub { display: block; font-size: 0.78rem; color: var(--color-text-dim); margin-top: 2px; }
 /* 教育：在校经历小字 */
-.edu-list .edu-main { display: block; font-weight: 500; }
-.edu-list .edu-sub { display: block; font-size: 0.8rem; font-weight: 400; color: var(--color-text-dim); margin-top: 3px; line-height: 1.7; }
+.edu-list .edu-main { display: block; font-weight: 500; text-align: right; }
+.edu-list .edu-sub { display: block; font-size: 0.8rem; font-weight: 400; color: var(--color-text-dim); margin-top: 3px; line-height: 1.7; text-align: right; }
+/* 校内经历：辩论队等 */
+.edu-extra-block { border-top: 1px solid var(--c-line); padding-top: var(--space-3); }
+.edu-extra-subhead { font-size: 0.78rem; color: var(--color-text-dim); margin-bottom: 4px; letter-spacing: 0.04em; }
+.edu-extra-block h3 { font-size: 0.95rem; font-weight: 500; margin-bottom: 6px; }
+.edu-extra-list { padding-left: 1.2em; font-size: 0.85rem; color: var(--color-text-dim); line-height: 1.7; }
+.edu-extra-list li { margin-bottom: 4px; }
 /* 技能词云：一行以内 */
 .skill-row.one-line { flex-wrap: nowrap; overflow: hidden; margin-top: var(--space-3); }
 /* 证书荣誉分板块 */
 .award-block + .award-block { margin-top: var(--space-4); }
 .award-block h3 { font-size: 0.85rem; font-weight: 500; color: var(--color-text-dim); margin-bottom: var(--space-2); }
+/* 证书荣誉：每个奖项一行（一个 chip 一行） */
+.award-row { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin-top: var(--space-3); }
+.award-row .chip { max-width: 100%; }
+/* 高亮气泡：国际得奖（浅主蓝） / 国家奖学金（浅主黄绿） */
+.chip-hi { border-color: transparent; }
+.chip-hi-intl { background: #E7EFFA; color: #2B3D6A; }
+.chip-hi-sch { background: #EEF3D2; color: #54612B; }
 /* 照片叠在 LRK 占位之上（加载失败时 img 被移除，占位自动露出） */
 .about-photo img, .exp-ava .frame img { position: relative; z-index: 1; }
 
@@ -407,6 +420,7 @@ html[data-lang="en"] .job-detail .lb4::after { content: ": "; }
 .proj-item h3 .proj-link:hover .pl-arr { color: var(--c-blue); }
 .proj-item .stack { display: flex; gap: var(--space-2); margin: var(--space-2) 0; flex-wrap: wrap; }
 .proj-item p { font-size: 0.85rem; color: var(--color-text-dim); max-width: 56ch; }
+.proj-item .proj-slogan { font-weight: 600; color: var(--c-ink); margin-bottom: 2px; }
 .proj-item .metrics { text-align: center; justify-items: center; align-self: center; font-family: var(--font-mono); font-size: 0.78rem; color: var(--color-text-dim); display: grid; gap: 4px; }
 .proj-item .metrics b { color: var(--c-ink); font-weight: 500; }
 .proj-item[hidden] { display: none; }

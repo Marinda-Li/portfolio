@@ -257,9 +257,23 @@
     var awards = document.getElementById("about-awards");
     if (awards) {
       awards.innerHTML = (PF.data.about.awardGroups || []).map(function (g) {
-        return '<div class="award-block"><h3>' + L(g.group) + '</h3><div class="skill-row">' +
-          g.items.map(function (a) { return '<span class="chip chip-static">' + L(a) + "</span>"; }).join("") +
+        return '<div class="award-block"><h3>' + L(g.group) + '</h3><div class="award-row">' +
+          g.items.map(function (a) {
+            var hi = a.hi ? ' chip-hi chip-hi-' + a.hi : '';
+            return '<span class="chip chip-static' + hi + '">' + L(a) + "</span>";
+          }).join("") +
           "</div></div>";
+      }).join("");
+    }
+    var eduExtra = document.getElementById("about-edu-extra");
+    if (eduExtra) {
+      eduExtra.innerHTML = (PF.data.about.eduExtra || []).map(function (b) {
+        return '<div class="edu-extra-block">' +
+          '<div class="edu-extra-subhead" data-i18n="about.edu.extra.title"></div>' +
+          '<h3>' + L(b.role) + '</h3>' +
+          '<ol class="edu-extra-list">' +
+          b.items.map(function (it) { return '<li>' + L(it) + "</li>"; }).join("") +
+          "</ol></div>";
       }).join("");
     }
   }
@@ -280,6 +294,7 @@
         swatch +
         "<div>" + head +
         '<div class="stack">' + p.stack.map(function (s) { return '<span class="chip chip-static">' + s + "</span>"; }).join("") + "</div>" +
+        (p.zh.s || p.en.s ? '<p class="proj-slogan">' + L({ zh: p.zh.s, en: p.en.s }) + "</p>" : "") +
         "<p>" + L({ zh: p.zh.d, en: p.en.d }) + "</p></div>" +
         '<div class="metrics"><span class="chip chip-hl chip-static">' + L(p.badge) + "</span><span>" + p.year + "</span></div></article>";
     }).join("");
