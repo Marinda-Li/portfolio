@@ -8,14 +8,14 @@
 index.html / about.html / experience.html / coding.html / spatial.html
 assets/css/    base · layout · components · pages
 assets/js/     content(唯一内容源) · i18n · progress · ui · main
-assets/img/    站点图片（avatar.jpg 待你放入）
+assets/img/    站点图片（avatar-about.jpg 4:5、avatar-exp.jpg 1:1 待你放入）
 assets/portfolio/  放作品集 PDF 的位置
 ```
 
 ## 替换内容
 
 - **所有占位文案**：全局搜索 `TODO:`，集中在 `assets/js/content.js`。
-- **头像**：把照片命名为 `avatar.jpg` 放进 `assets/img/`（个人简介页与实习页自动生效）。
+- **头像**：分别用两张——`avatar-about.jpg`（4:5，给「个人简介」）和 `avatar-exp.jpg`（1:1，给「实习经历」），都放进 `assets/img/`。
 - **首页扇形卡片**：在 `content.js` 的 `feedCards` 里给每项填 `img` 路径即可换成真实作品图。
 
 ## 更换作品集 PDF（空间设计页）
